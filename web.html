@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Revisar vídeos · YouTube</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f6f8f7;
+        --card: #fff;
+        --text: #1b302e;
+        --sub: #536863;
+        --line: #d5dfdc;
+        --green: #086453;
+        --on: #fff;
+        --wash: #e6f4ec;
+        --light: #f1f4f3;
+        --red: #9d3839;
+        --alert: #ab500e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --paper: #101817;
+          --card: #192422;
+          --text: #e4f1ed;
+          --sub: #abc1ba;
+          --line: #394b47;
+          --green: #93e6cc;
+          --on: #092821;
+          --wash: #183e34;
+          --light: #293734;
+          --red: #ffadad;
+          --alert: #ffc795;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--text);
+        font:
+          15px/1.4 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1190px;
+        padding: 26px 24px 80px;
+        margin: auto;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.15;
+        letter-spacing: -1px;
+        margin: 4px 0;
+      }
+      p {
+        margin: 4px 0;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 0;
+        letter-spacing: -0.35px;
+      }
+      small,
+      .hint,
+      .meta,
+      .feedback {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      .label {
+        font-size: 11px;
+        letter-spacing: 1.4px;
+        color: var(--green);
+        font-weight: 700;
+      }
+      .flex,
+      .toolbar,
+      .actions,
+      .decision,
+      .dates,
+      .line,
+      .groupTools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .line {
+        justify-content: space-between;
+      }
+      button,
+      input,
+      select,
+      textarea,
+      a.btn {
+        min-height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: inherit;
+        color: var(--text);
+        padding: 7px 11px;
+        background: var(--card);
+        min-width: 0;
+        max-width: 100%;
+      }
+      button,
+      a.btn,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button,
+      a.btn {
+        font-weight: 560;
+        font-size: 14px;
+      }
+      a {
+        color: var(--green);
+        text-decoration: none;
+      }
+      a.btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+      }
+      button:hover,
+      a.btn:hover {
+        filter: brightness(0.94);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus,
+      select:focus,
+      textarea:focus,
+      a:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 1px;
+      }
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 6;
+        background: var(--paper);
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        margin: 13px 0;
+      }
+      .toolbar input {
+        flex: 1;
+        min-width: 180px;
+      }
+      .toolbar select {
+        font-size: 14px;
+        flex: 0 1 auto;
+      }
+      #saved {
+        font-size: 13px;
+        font-weight: 550;
+        color: var(--green);
+      }
+      #saved.bad,
+      .bad {
+        color: var(--red);
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      nav button {
+        border-radius: 20px;
+        padding-inline: 16px;
+      }
+      #historyScope {
+        font-size: 14px;
+        border-radius: 20px;
+        padding-inline: 14px;
+        max-width: 100%;
+      }
+      button[aria-pressed="true"],
+      .primary,
+      .watch {
+        background: var(--green);
+        border-color: var(--green);
+        color: var(--on);
+      }
+      summary {
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      section {
+        margin: 12px 0;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--card);
+      }
+      summary {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 16px 18px;
+      }
+      summary > div:nth-child(2) {
+        flex: 1;
+        min-width: 0;
+      }
+      summary:before {
+        content: "›";
+        font-size: 25px;
+        color: var(--green);
+        line-height: 1;
+      }
+      details[open] > summary:before {
+        transform: rotate(90deg);
+      }
+      .groupTools {
+        padding: 10px 18px 14px;
+        background: var(--light);
+        border-top: 1px solid var(--line);
+      }
+      .groupTools .combo {
+        flex: 1;
+        min-width: 180px;
+      }
+      .groupTools .hint {
+        flex-basis: 100%;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr) 274px;
+        gap: 12px;
+        padding: 19px 18px;
+        border-top: 1px solid var(--line);
+        scroll-margin: 90px 0;
+      }
+      article[data-state="guardar"] {
+        background: color-mix(in srgb, var(--wash) 37%, var(--card));
+      }
+      article[data-state="pular"] {
+        background: var(--light);
+      }
+      article:last-child {
+        border-radius: 0 0 14px 14px;
+      }
+      .index {
+        color: var(--sub);
+        font-variant-numeric: tabular-nums;
+        padding-top: 9px;
+        font-size: 13px;
+      }
+      .title {
+        width: 100%;
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.2px;
+        min-height: 40px;
+        padding: 6px 10px;
+      }
+      .meta {
+        margin: 5px 0 9px;
+      }
+      .dates {
+        font-size: 13px;
+      }
+      .dates input {
+        padding: 5px 8px;
+        min-height: 34px;
+        width: 145px;
+        font-variant-numeric: tabular-nums;
+      }
+      .mini,
+      .link {
+        font-size: 13px;
+        min-height: 24px;
+        padding: 1px 2px;
+        background: none;
+        border: none;
+        color: var(--green);
+      }
+      .warn {
+        color: var(--alert);
+        font-size: 13px;
+      }
+      .dates label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 570;
+      }
+      .actions {
+        margin: 11px 0 0;
+      }
+      .actions .btn,
+      .actions .watch {
+        min-height: 44px;
+        font-size: 15px;
+        padding: 9px 16px;
+      }
+      .yticon {
+        background: #ce2727;
+        color: white;
+        font-size: 10px;
+        line-height: 19px;
+        width: 27px;
+        border-radius: 6px;
+        text-align: center;
+      }
+      .decision {
+        align-items: stretch;
+        flex-direction: column;
+      }
+      .decision .flex > button {
+        flex: 1;
+        min-height: 42px;
+      }
+      .skip[aria-pressed="true"] {
+        background: var(--text);
+        color: var(--card);
+        border-color: var(--text);
+      }
+      .keep:not([aria-pressed="true"]) {
+        color: var(--green);
+        border-color: var(--green);
+      }
+      .combo {
+        position: relative;
+        min-width: 0;
+      }
+      .combo input,
+      textarea {
+        width: 100%;
+      }
+      .combo .options {
+        position: absolute;
+        z-index: 5;
+        top: calc(100% + 3px);
+        background: var(--card);
+        box-shadow: 0 6px 24px #0002;
+        border: 1px solid var(--line);
+        padding: 4px;
+        border-radius: 10px;
+        width: 100%;
+        max-height: 235px;
+        overflow: auto;
+      }
+      .options button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border: 0;
+        overflow-wrap: anywhere;
+      }
+      .options button.hi,
+      .options button:hover {
+        background: var(--wash);
+        color: var(--green);
+      }
+      .feedback {
+        margin-top: 3px;
+        overflow-wrap: anywhere;
+      }
+      .success {
+        color: var(--green);
+        font-weight: 550;
+      }
+      .comment {
+        font-size: 14px;
+        resize: vertical;
+        margin-top: 6px;
+      }
+      #screen {
+        max-width: 890px;
+        margin: 0 auto;
+      }
+      #screen article {
+        grid-template-columns: 64px minmax(0, 1fr) 249px;
+        padding-inline: 0;
+      }
+      #stage {
+        margin: 16px 0 4px;
+        background: #070907;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      video,
+      iframe {
+        border: 0;
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        max-height: 57vh;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #status {
+        font-size: 13px;
+        color: var(--sub);
+        margin-top: 4px;
+      }
+      #empty {
+        padding: 22px;
+        text-align: center;
+      }
+      #notice {
+        background: var(--wash);
+        padding: 12px 14px;
+        border-radius: 8px;
+        margin: 10px 0;
+      }
+      #notice.bad {
+        background: var(--card);
+        border: 1px solid var(--red);
+      }
+      @media (max-width: 810px) {
+        main {
+          padding: 16px 12px 90px;
+        }
+        article,
+        #screen article {
+          grid-template-columns: 48px minmax(0, 1fr);
+          gap: 7px;
+          padding: 15px 12px 17px;
+        }
+        .decision {
+          grid-column: 2;
+        }
+        .decision .flex {
+          margin-top: 4px;
+        }
+        .toolbar input {
+          flex: 1 0 100%;
+        }
+        .toolbar select {
+          flex: 1;
+          width: 40%;
+        }
+        summary {
+          padding: 14px 10px;
+          align-items: flex-start;
+        }
+        summary h2 {
+          font-size: 17px;
+        }
+        summary > span {
+          font-size: 12px;
+        }
+        .title {
+          font-size: 16px;
+        }
+        .actions .btn,
+        .actions .watch {
+          flex: 1 0 auto;
+          padding-inline: 10px;
+        }
+        .toolbar {
+          margin: 8px 0;
+          padding: 7px 0;
+        }
+        article {
+          scroll-margin: 122px 0;
+        }
+        .groupTools {
+          padding: 12px;
+        }
+        .groupTools .combo {
+          flex-basis: 100%;
+        }
+        .combo .options {
+          position: static;
+          margin-top: 5px;
+        }
+        nav button {
+          font-size: 13px;
+          padding-inline: 10px;
+        }
+        h1 {
+          font-size: 27px;
+        }
+        .dates input {
+          font-size: 15px;
+        }
+        .combo input {
+          font-size: 16px;
+        }
+        #saved {
+          min-height: 16px;
+        }
+      }
+      #empty button {
+        display: block;
+        margin: 15px auto;
+      }
+      @media (max-width: 560px) {
+        nav button {
+          flex: 1 0 auto;
+          padding-inline: 6px;
+          font-size: 12px;
+        }
+        nav {
+          gap: 4px;
+        }
+      }
+      h2,
+      .index,
+      .meta,
+      .feedback {
+        overflow-wrap: anywhere;
+      }
+      #stats {
+        font-size: 15px;
+        color: var(--green);
+        font-weight: 600;
+        margin-top: 7px;
+      }
+      #playerGroup {
+        margin: 12px 0 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--green);
+      }
+      .groupTools .suggestion {
+        color: var(--green);
+        background: var(--wash);
+        border: 1px solid var(--line);
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .groupTools .combo {
+        min-width: min(190px, 100%);
+      }
+      #scope button {
+        margin-left: 6px;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="listPage">
+        <header class="line">
+          <div>
+            <div class="label">YOUTUBE &nbsp; / &nbsp; GOOGLE FOTOS</div>
+            <h1>Revisar vídeos</h1>
+            <div id="stats" class="hint">Abrindo suas escolhas…</div>
+          </div>
+          <div class="flex"><button id="download" disabled>Exportar decisões</button></div>
+        </header>
+        <nav aria-label="Lista de revisão" id="lists" hidden>
+          <button data-view="archive" hidden>Grupos do Fotos</button>
+          <button data-view="all" hidden>Todos</button>
+          <select id="historyScope" aria-label="Abrir histórico" hidden>
+            <option value="" disabled selected>Histórico</option>
+          </select>
+        </nav>
+        <div class="toolbar">
+          <input
+            type="search"
+            id="search"
+            aria-label="Buscar"
+            placeholder="Buscar vídeo, grupo, data ou álbum"
+          />
+          <select id="filter" aria-label="Filtrar">
+            <option value="pending" selected>Pendentes</option>
+            <optgroup label="Entre os pendentes">
+              <option value="manual">Datas editadas</option>
+              <option value="nodate">Sem data definida</option>
+              <option value="check">Datas a conferir</option>
+              <option value="gps">Com localização</option>
+              <option value="Privado">Privados</option>
+              <option value="Não listado">Não listados</option>
+              <option value="Público">Públicos</option>
+              <option value="rename">Renomeados</option>
+            </optgroup>
+            <optgroup label="Histórico">
+              <option value="reviewed">Revisados</option>
+              <option value="automaticas">Classificações automáticas</option>
+              <option value="guardar">Gravar</option>
+              <option value="pular">Ignorados</option>
+              <option value="originais">Originais no Fotos</option>
+              <option value="copias">Cópias no álbum · original pendente</option>
+              <option value="">Todos os vídeos</option>
+            </optgroup>
+          </select>
+          <select id="order" aria-label="Ordenar">
+            <option value="group">Por grupo</option>
+            <option value="number">Ordem do ZIP</option>
+            <option value="date">Por data</option>
+            <option value="size">Maiores primeiro</option>
+            <option value="title">Por nome</option>
+          </select>
+          <button id="collapse">Expandir grupos</button>
+        </div>
+        <p class="hint" id="scope"></p>
+      </div>
+      <div class="line">
+        <span id="saved" role="status"></span>
+        <button id="retry" hidden>Reenviar alterações</button>
+      </div>
+      <div id="notice" hidden></div>
+      <div id="groups"></div>
+      <div id="screen" hidden>
+        <div class="line">
+          <button id="back">← Voltar</button>
+          <div class="flex">
+            <button id="prev">Anterior</button>
+            <span class="hint" id="pos"></span>
+            <button id="next">Próximo →</button>
+          </div>
+        </div>
+        <p id="playerGroup" class="hint"></p>
+        <div id="stage"></div>
+        <p id="status"></p>
+        <div id="detail"></div>
+      </div>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        el = (tag, cls = "", txt = "") => {
+          const e = document.createElement(tag);
+          if (cls) e.className = cls;
+          e.textContent = txt;
+          return e;
+        };
+      const norm = (t) =>
+        t
+          .trim()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLocaleLowerCase("pt-BR");
+      const day = (r) => r.values[4] || r.meta.date || "",
+        pretty = (v) => (v ? v.split("-").reverse().join("/") : "");
+      const pista = (r) => r.meta.audio;
+      const title = (r) => r.values[2] || r.title,
+        chosen = (r) => r.values[0] === "guardar" && r.values[1].trim(),
+        pending = (r) => !chosen(r) && r.values[0] !== "pular";
+      const num = (r) => (r.part ? r.part + "·" : "") + String(r.number || r.n).padStart(2, "0");
+      const size = (b) =>
+        (b >= 1e9 ? b / 1e9 : b / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) +
+        (b >= 1e9 ? " GB" : " MB");
+      const secs = (v) => {
+        v = Math.round(v);
+        return (
+          (v >= 3600 ? Math.floor(v / 3600) + ":" : "") +
+          String(Math.floor(v / 60) % 60).padStart(2, "0") +
+          ":" +
+          String(v % 60).padStart(2, "0")
+        );
+      };
+
+      const views = new Map();
+      const list = (key = view) => views.get(key) || [];
+      const photoURL = (u) =>
+        typeof u === "string" && /^https:\/\/photos\.google\.com\//.test(u) ? u : "";
+      const youtubeOK = (id) => typeof id === "string" && /^[A-Za-z0-9_-]{11}$/.test(id);
+      const matched = (r) => !r.unmatched && !r.excluidoDoYoutube && youtubeOK(r.id);
+
+      const waiting = (r) => pending(r) || dirty.has(r.n);
+      const automatic = (r) => r.auto?.rev === r.rev && !dirty.has(r.n);
+      const autoFilter = (f) => f === "automaticas";
+      const onlyPending = () =>
+        !["", "reviewed", "automaticas", "originais", "copias", "guardar", "pular"].includes(
+          $("filter").value,
+        );
+      const btn = (text, fn, cls = "") => {
+        const b = el("button", cls, text);
+        b.onclick = fn;
+        return b;
+      };
+      const link = (s, u, cls = "btn") => {
+        const a = el("a", cls, s);
+        a.href = u;
+        a.rel = "noopener noreferrer";
+        a.target = "_blank";
+        return a;
+      };
+      let rows = [],
+        names = new Set(),
+        view = "all",
+        active = null,
+        queue = [],
+        topY = 0;
+      let sending = false,
+        failed = false,
+        timer = 0,
+        conflict = false,
+        groupsOpen = new Map(),
+        dirty = new Map(),
+        delivered = {};
+      let pendingAdvance = null,
+        draftKey = "";
+      function notice(t, bad = false) {
+        $("notice").hidden = !t;
+        $("notice").textContent = t;
+        $("notice").classList.toggle("bad", bad);
+      }
+      function status(t, bad = false) {
+        $("saved").textContent = t;
+        $("saved").classList.toggle("bad", bad);
+        $("retry").hidden = !bad;
+      }
+
+      function scopeName(key) {
+        return key === "all"
+          ? "Todos"
+          : key === "archive"
+            ? "Grupos do Fotos"
+            : "ZIP " + key.slice(3).padStart(2, "0");
+      }
+      function updateStats() {
+        const current = list(),
+          rest = current.filter(waiting).length;
+        const from = view === "all" ? "Todos os vídeos" : scopeName(view);
+        $("stats").textContent = !rows.length
+          ? "Catálogo vazio"
+          : from +
+            " · " +
+            (rest === 0
+              ? "Revisão concluída"
+              : rest === 1
+                ? "Falta 1 vídeo"
+                : "Faltam " + rest + " vídeos");
+
+        // As decisões continuam em "Histórico" quando a última pendência sai da barra.
+        const historyChoices = $("historyScope");
+        for (const b of $("lists").querySelectorAll("[data-view]")) {
+          const key = b.dataset.view,
+            available = list(key),
+            count = available.filter(waiting).length;
+          const label = scopeName(key);
+          b.hidden = !count;
+          b.textContent = count ? label + " · " + count : label;
+          if (!b.historyOption) {
+            b.historyOption = new Option(label, key);
+            historyChoices.add(b.historyOption);
+          }
+          b.historyOption.hidden = available.length === count;
+        }
+        historyChoices.hidden = ![...historyChoices.options].some((o) => o.value && !o.hidden);
+        $("lists").hidden = historyChoices.hidden && !$("lists").querySelector("button:not([hidden])");
+        for (const h of document.querySelectorAll("[data-summary]")) h.refresh?.();
+      }
+      function backup() {
+        if (!draftKey) return;
+        try {
+          let a = [...dirty.values()].map(({ r }) => [r.n, r.id, r.rev, r.values]);
+          if (a.length) localStorage.setItem(draftKey, JSON.stringify(a));
+          else localStorage.removeItem(draftKey);
+        } catch {}
+      }
+      function mark(r, commit = false) {
+        if (r.auto)
+          for (const badge of document.querySelectorAll('article[data-n="' + r.n + '"] .automatic'))
+            badge.remove();
+        dirty.set(r.n, { r, commit: commit || dirty.get(r.n)?.commit });
+        backup();
+        updateStats();
+        clearTimeout(timer);
+        if (!failed) {
+          status("Salvando…");
+          timer = setTimeout(flush, 380);
+        }
+      }
+      async function flush() {
+        if (sending || failed || !dirty.size) return;
+        sending = true;
+        const list = [...dirty.values()].slice(0, 100);
+        const batch = list.map(({ r, commit }) => ({
+          n: r.n,
+          id: r.id,
+          rev: r.rev,
+          values: [...r.values],
+          commitAlbum: !!commit,
+        }));
+        try {
+          const res = await fetch("/revisar/salvar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Revisao": "1" },
+            body: JSON.stringify(batch),
+            keepalive: batch.length < 10,
+          });
+          if (res.status === 409) {
+            conflict = true;
+            throw Error("Outra tela alterou este vídeo. Exporte as escolhas antes de recarregar.");
+          }
+          if (!res.ok || !res.headers.get("content-type")?.includes("json"))
+            throw Error("Sem conexão com o banco. As edições aguardam envio.");
+          const reply = await res.json();
+          if (!reply.ok) throw Error("Falha ao salvar");
+          if (!list.every(({ r }) => reply.revs?.[r.n] === r.rev + 1))
+            throw Error("Não foi possível confirmar as alterações.");
+          for (const entry of list) {
+            const r = entry.r;
+            r.rev = reply.revs[r.n];
+            if (dirty.get(r.n) === entry) dirty.delete(r.n);
+          }
+          backup();
+          status(dirty.size ? "Salvando…" : "Salvo no banco ✓");
+          reconcile();
+          advanceIfSaved();
+        } catch (err) {
+          failed = true;
+          status(err.message, true);
+        } finally {
+          sending = false;
+          if (dirty.size && !failed) flush();
+        }
+      }
+      $("retry").onclick = () => {
+        if (conflict) {
+          notice(
+            "Há alterações em outra tela. Exporte o rascunho e recarregue para ver a versão do banco.",
+            true,
+          );
+          return;
+        }
+        failed = false;
+        flush();
+      };
+      addEventListener("pagehide", flush);
+      addEventListener("beforeunload", (e) => {
+        if (dirty.size) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+      function albumField(s, handler, label) {
+        const box = el("div", "combo"),
+          input = el("input"),
+          options = el("div", "options"),
+          hint = el("div", "feedback");
+        input.type = "text";
+        input.autocomplete = "off";
+        input.maxLength = 300;
+        input.value = s;
+        input.placeholder = "Nome do álbum";
+        input.setAttribute("aria-label", label);
+        input.setAttribute("role", "combobox");
+        input.setAttribute("aria-autocomplete", "list");
+        options.hidden = true;
+        options.setAttribute("role", "listbox");
+        let idx = -1;
+        function render(show) {
+          const t = norm(input.value),
+            match = [...names].find((n) => norm(n) === t);
+          hint.textContent = match
+            ? "Álbum já digitado"
+            : t
+              ? "Novo nome na lista"
+              : "Digite ou escolha um álbum";
+          hint.classList.toggle("success", !!t && !match);
+          options.replaceChildren();
+          idx = -1;
+          const suggestions = [...names]
+            .filter((n) => norm(n).includes(t))
+            .sort((a, b) => a.localeCompare(b, "pt-BR"));
+          const add = (name, title) => {
+            const b = btn(title, () => {
+              input.value = name;
+              commit(true);
+              input.blur();
+            });
+            b.setAttribute("role", "option");
+            b.tabIndex = -1;
+            b.onmousedown = (e) => e.preventDefault();
+            options.append(b);
+          };
+          suggestions.forEach((n) => add(n, n));
+          if (t && !match) add(input.value.trim(), "＋ Novo · " + input.value.trim());
+          options.hidden = !show || !options.children.length;
+          input.setAttribute("aria-expanded", String(!options.hidden));
+        }
+        let changed = false;
+        input.onfocus = () => render(true);
+        input.oninput = () => {
+          changed = true;
+          handler(input.value, false);
+          render(true);
+        };
+        function commit(explicit = false, selected = explicit) {
+          changed = false;
+          const v = input.value.trim();
+          input.value = [...names].find((n) => norm(n) === norm(v)) || v;
+          handler(input.value, true, explicit, selected);
+          render(false);
+        }
+        input.onblur = (e) => {
+          if (changed) commit(!e.relatedTarget?.closest("article,button,a"), false);
+          else render(false);
+        };
+        input.onkeydown = (e) => {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            render(false);
+            return;
+          }
+          if (e.key === "Enter") {
+            e.preventDefault();
+            if (idx >= 0 && !options.hidden) options.children[idx]?.click();
+            else commit(true);
+            input.blur();
+            return;
+          }
+          if (["ArrowUp", "ArrowDown"].includes(e.key) && options.children.length) {
+            e.preventDefault();
+            if (options.hidden) render(true);
+            idx = Math.min(options.children.length - 1, Math.max(0, idx + (e.key === "ArrowUp" ? -1 : 1)));
+            [...options.children].forEach((b, i) => b.classList.toggle("hi", i === idx));
+            options.children[idx]?.scrollIntoView({ block: "nearest" });
+          }
+        };
+        box.append(input, options, hint);
+        render(false);
+        return { box, input, render };
+      }
+      function card(r, playing = false) {
+        const a = el("article");
+        a.dataset.n = r.n;
+        const left = el("div"),
+          right = el("div", "decision"),
+          heading = el("input", "title"),
+          sub = el("div", "meta"),
+          date = el("input"),
+          dates = el("div", "dates"),
+          src = el("span", "hint"),
+          extra = el("div", "feedback");
+        heading.value = title(r);
+        heading.maxLength = 180;
+        heading.setAttribute("aria-label", "Título do vídeo " + num(r));
+        heading.placeholder = "Título";
+        const before = el("div", "feedback");
+        function was() {
+          before.textContent = r.values[2] ? "Original · " + r.title : "";
+          before.hidden = !r.values[2];
+        }
+        heading.oninput = () => {
+          r.values[2] = heading.value.trim() === r.title ? "" : heading.value.trim();
+          was();
+          mark(r);
+        };
+        heading.onblur = () => (heading.value = title(r));
+        was();
+
+        sub.textContent = [
+          r.excluidoDoYoutube ? "Excluído do YouTube" : r.status,
+          r.meta.formatoConferido ? "Versão " + r.meta.formatoConferido : "",
+          r.seconds ? secs(r.seconds) : "",
+          r.bytes != null ? size(r.bytes) : "",
+          r.sent ? "Envio " + pretty(r.sent) : "",
+          r.part ? "Parte " + r.part : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+
+        const label = el("label", "", "Data");
+        date.type = "date";
+        date.value = day(r);
+        date.lang = "pt-BR";
+        date.setAttribute("aria-label", "Data do vídeo " + num(r));
+        label.append(date);
+        const undo = btn(
+          "Restaurar",
+          () => {
+            r.values[4] = "";
+            date.value = day(r);
+            refreshDate();
+            mark(r);
+          },
+          "mini",
+        );
+        const m = r.meta;
+        function refreshDate() {
+          src.textContent = [
+            r.values[4] ? "Editada" : m.source,
+            m.alternateDate && day(r) === m.alternateDate ? m.alternateTime : m.time,
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          undo.hidden = !r.values[4];
+          extra.textContent = [
+            m.titleYear ? "Ano no título " + m.titleYear : "",
+            r.values[4] && m.date && m.date !== day(r) ? "Data anterior " + pretty(m.date) : "",
+            m.photoDate && m.photoDate !== day(r) ? "Fotos " + pretty(m.photoDate) : "",
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          extra.hidden = !extra.textContent;
+        }
+        date.onchange = () => {
+          if (date.value && !/^\d{4}-\d\d-\d\d$/.test(date.value)) {
+            date.value = day(r);
+            return;
+          }
+          r.values[4] = date.value;
+          date.value = day(r);
+          refreshDate();
+          mark(r);
+        };
+        dates.append(label, src, undo);
+        if (m.alternateDate)
+          dates.append(
+            btn(
+              "Outra data no título · " + pretty(m.alternateDate),
+              () => {
+                date.value = m.alternateDate;
+                date.onchange();
+              },
+              "mini",
+            ),
+          );
+        if (m.fileDate && m.fileDate !== m.date)
+          dates.append(
+            btn(
+              "Usar criação · " + pretty(m.fileDate),
+              () => {
+                date.value = m.fileDate;
+                date.onchange();
+              },
+              "mini",
+            ),
+          );
+        refreshDate();
+        left.append(heading, before, sub, dates, extra);
+        if (automatic(r))
+          left.append(el("div", "hint automatic", "Classificação automática · " + r.auto.motivo));
+        if (pista(r)) left.append(el("div", "hint", "Pista do áudio · " + pista(r)));
+        if (m.location)
+          left.append(
+            el(
+              "div",
+              "feedback",
+              [m.location.nome || m.location.proximidade, m.location.gps?.join(", ")]
+                .filter(Boolean)
+                .join(" · "),
+            ),
+          );
+        if (m.differentYear || m.clockHint)
+          left.append(el("div", "warn", "Confira o ano registrado pela câmera."));
+        const actions = el("div", "actions");
+
+        if (r.semArquivoLocal) left.append(el("div", "hint", "Arquivo local indisponível."));
+        if (!playing && !r.semArquivoLocal)
+          actions.append(
+            btn(
+              "▶ Assistir",
+              () => {
+                topY = window.scrollY;
+                openVideo(r);
+              },
+              "watch",
+            ),
+          );
+        if (matched(r)) {
+          const yt = link("YouTube ↗", "https://youtube.com/watch?v=" + r.id);
+          yt.prepend(el("span", "yticon", "▶"));
+          actions.append(yt);
+        } else if (!r.excluidoDoYoutube && Array.isArray(m.studio) && m.studio.length) {
+          left.append(el("div", "warn", "Mais de um vídeo pode corresponder a este arquivo."));
+          for (const [id, name] of m.studio)
+            if (youtubeOK(id))
+              actions.append(link("YouTube · " + name + " ↗", "https://youtube.com/watch?v=" + id));
+        }
+        const rec = delivered[r.n];
+        const photo = photoURL(rec?.item) || photoURL(r.photos);
+        const segments = rec?.segmentos?.filter(photoURL) || [];
+        if (segments.length)
+          segments.forEach((url, i) =>
+            actions.append(link("Fotos · parte " + (i + 1) + " de " + segments.length + " ↗", url, "link")),
+          );
+        else if (photo)
+          actions.append(link(rec?.item ? "Original no Fotos ↗" : "Cópia no Fotos ↗", photo, "link"));
+        if (photoURL(rec?.albumUrl)) actions.append(link("Abrir álbum ↗", rec.albumUrl, "link"));
+        left.append(actions);
+
+        const pair = el("div", "flex");
+        function choose(state) {
+          if (playing) pendingAdvance = null;
+          r.values[0] = r.values[0] === state ? "" : state;
+          refresh();
+          mark(r);
+          if (r.values[0] === "guardar") {
+            album.input.focus();
+            album.input.select();
+          }
+          if (playing && r.values[0] === "pular") {
+            pendingAdvance = { r, action: "pular" };
+            flush();
+          }
+        }
+        const keep = btn("Gravar", () => choose("guardar"), "keep"),
+          skip = btn("Ignorar", () => choose("pular"), "skip");
+        pair.append(keep, skip);
+        const album = albumField(
+          r.values[1],
+          (v, commit, advance) => {
+            r.values[1] = v;
+            if (commit && v) names.add(v);
+            if (playing)
+              pendingAdvance = advance && v && chosen(r) ? { r, action: "guardar", album: v } : null;
+            mark(r, commit);
+            if (playing && pendingAdvance) flush();
+          },
+          "Álbum do vídeo " + num(r),
+        );
+        const memo = el("textarea", "comment");
+        memo.placeholder = "Comentário opcional";
+        memo.rows = 2;
+        memo.maxLength = 700;
+        memo.value = r.values[3];
+        memo.oninput = () => {
+          r.values[3] = memo.value;
+          mark(r);
+        };
+        const info = el("div", "feedback");
+        right.append(pair, album.box, memo, info);
+        if (rec?.albumUrl && rec.decision) {
+          a.addEventListener("input", refresh);
+          a.addEventListener("change", refresh);
+          a.addEventListener("click", refresh);
+          a.addEventListener("focusout", refresh);
+        }
+        function refresh() {
+          const v = r.values[0];
+          a.dataset.state = v;
+          keep.setAttribute("aria-pressed", String(v === "guardar"));
+          skip.setAttribute("aria-pressed", String(v === "pular"));
+          album.box.hidden = memo.hidden = v !== "guardar";
+          if (rec?.albumUrl && rec.decision) {
+            const changed = r.values.some((value, i) => value !== rec.decision[i]);
+            info.textContent =
+              "Cópia em “" +
+              rec.album +
+              "” · " +
+              (changed ? "Nova decisão pendente de aplicação" : "Original do Takeout pendente");
+          } else
+            info.textContent = rec?.status
+              ? rec.status + (rec.album ? " · " + rec.album : "")
+              : v === "pular"
+                ? "Ignorado"
+                : v === "guardar"
+                  ? "O título editado e o comentário serão incluídos na exportação."
+                  : "Pendente";
+        }
+        refresh();
+        a.append(el("div", "index", num(r)), left, right);
+        return a;
+      }
+      function filtered() {
+        const q = norm($("search").value),
+          f = $("filter").value;
+        const vs = list().filter((r) => {
+          if (onlyPending() && !waiting(r)) return false;
+          const s =
+            !f ||
+            f === "pending" ||
+            (f === "reviewed" && !waiting(r)) ||
+            (autoFilter(f) && automatic(r)) ||
+            (f === "originais" && delivered[r.n]?.item) ||
+            (f === "copias" && delivered[r.n]?.albumUrl) ||
+            (f === "guardar" && chosen(r)) ||
+            (f === "pular" && r.values[0] === "pular") ||
+            f === r.status ||
+            (f === "rename" && r.values[2]) ||
+            (f === "manual" && r.values[4]) ||
+            (f === "nodate" && !day(r)) ||
+            (f === "gps" && r.meta.location) ||
+            (f === "check" &&
+              !r.values[4] &&
+              (r.meta.clockHint || r.meta.differentYear || r.meta.source?.includes("Estimativa")));
+          const hay = norm(
+            [
+              groupName(r),
+              r.title,
+              title(r),
+              r.group,
+              r.topic,
+              pista(r),
+              r.sent,
+              day(r),
+              pretty(day(r)),
+              r.values[1],
+              r.id,
+              r.meta.location?.nome || "",
+            ].join(" "),
+          );
+          return (
+            s &&
+            (!q ||
+              (/^#\d+$/.test(q)
+                ? (r.number || r.n) === Number(q.replace("#", ""))
+                : q.split(/\s+/).every((t) => hay.includes(t))))
+          );
+        });
+        switch ($("order").value) {
+          case "date":
+            vs.sort((a, b) => (day(a) || "9999").localeCompare(day(b) || "9999"));
+            break;
+          case "title":
+            vs.sort((a, b) => title(a).localeCompare(title(b), "pt-BR"));
+            break;
+          case "number":
+            vs.sort(
+              (a, b) =>
+                (a.part ?? Infinity) - (b.part ?? Infinity) || (a.number || a.n) - (b.number || b.n),
+            );
+            break;
+          case "size":
+            vs.sort((a, b) => b.bytes - a.bytes);
+            break;
+        }
+        return vs;
+      }
+
+      const groupName = (r) => r.group || r.topic || pretty(r.meta.date) || "Sem grupo";
+      function emptyList() {
+        if ($("groups").childElementCount) return;
+        const done = !list().some(waiting) && onlyPending();
+        const box = el(
+          "div",
+          "hint",
+          !rows.length
+            ? "Nenhum vídeo no catálogo."
+            : done
+              ? "Tudo revisado nesta lista."
+              : "Nenhum vídeo corresponde a este filtro.",
+        );
+        box.id = "empty";
+        if (done && rows.length) {
+          const next = rows.find(waiting);
+          if (next)
+            box.append(
+              btn(
+                "Continuar a revisão",
+                () => switchList(next.part ? "zip" + next.part : "all"),
+                "primary",
+              ),
+            );
+          else box.append(btn("Ver histórico", () => switchList("all", true), "link"));
+        }
+        $("groups").append(box);
+      }
+
+      function reconcile() {
+        if (onlyPending() && !active) {
+          const focused = document.activeElement?.closest("input,textarea")?.closest("article");
+          const keep = (r) => waiting(r) || String(r.n) === focused?.dataset.n;
+          queue = queue.filter(keep);
+          for (const sec of $("groups").querySelectorAll("section")) sec.prune(keep);
+          emptyList();
+        }
+        updateStats();
+        if (active) playerNav();
+      }
+      $("groups").addEventListener("focusout", (e) => {
+        if (e.target.matches("input,textarea") && e.target.closest("article")) setTimeout(reconcile, 0);
+      });
+      function draw() {
+        $("groups").replaceChildren();
+        const selected = filtered(),
+          grouped = $("order").value === "group";
+        const buckets = new Map(),
+          albumsByGroup = new Map();
+        if (grouped)
+          for (const r of list()) {
+            if (!chosen(r)) continue;
+            const k = groupName(r);
+            if (!albumsByGroup.has(k)) albumsByGroup.set(k, new Set());
+            albumsByGroup.get(k).add(r.values[1]);
+          }
+        for (const r of selected) {
+          const k = grouped ? groupName(r) : "Vídeos";
+          if (!buckets.has(k)) buckets.set(k, []);
+          buckets.get(k).push(r);
+        }
+        queue = [...buckets.values()].flat().filter((r) => !r.semArquivoLocal);
+        for (const b of document.querySelectorAll("[data-view]"))
+          b.setAttribute("aria-pressed", String(b.dataset.view === view));
+        $("collapse").hidden = !grouped || !selected.length;
+        const tip = $("scope");
+        tip.textContent = onlyPending()
+          ? grouped
+            ? "O primeiro número indica o ZIP e o segundo, o vídeo. Escolha um álbum ou confirme um nome com Enter para gravar um grupo."
+            : "Use # seguido de um número para buscar pela posição no ZIP."
+          : "Histórico de decisões. Os contadores indicam o que falta revisar.";
+        if (autoFilter($("filter").value))
+          tip.textContent = selected.length
+            ? selected.length +
+              " nesta lista · Veja o motivo em cada vídeo. Você pode mudar a escolha ou clicar de novo no botão marcado para voltar aos pendentes."
+            : "";
+        if (!selected.length) emptyList();
+        for (const [key, items] of buckets) {
+          const sec = el("section"),
+            det = el("details"),
+            sum = el("summary"),
+            head = el("div"),
+            info = el("div", "hint"),
+            counter = el("span", "hint"),
+            content = el("div");
+          det.open =
+            !grouped ||
+            !!$("search").value ||
+            (groupsOpen.get(view + key) ?? (selected.length <= 100 || view.startsWith("zip")));
+          head.append(el("h2", "", key), info);
+          sum.append(head, counter);
+          sum.dataset.summary = key;
+          const tools = el("div", "groupTools"),
+            chosenNames = [...(albumsByGroup.get(key) || [])];
+          const field = albumField(
+            chosenNames.length === 1 ? chosenNames[0] : "",
+            (value, commit, advance, selected) => {
+              if (commit && selected && value) gravarGrupo(value);
+            },
+            "Nome do álbum para o grupo " + key,
+          );
+          field.input.placeholder = "Escolha ou digite e aperte Enter";
+          function gravarGrupo(dest) {
+            if (!dest) {
+              field.input.focus();
+              return;
+            }
+            const targets = items.filter(pending);
+            if (!targets.length) return;
+            names.add(dest);
+            for (const r of targets) {
+              r.values[0] = "guardar";
+              r.values[1] = dest;
+              dirty.set(r.n, { r, commit: true });
+            }
+            backup();
+            status("Salvando grupo…");
+            updateStats();
+            flush();
+          }
+          const approve = btn("Gravar pendentes", () => gravarGrupo(field.input.value.trim()), "primary");
+          let firstPhoto;
+          tools.append(field.box);
+          if (key !== "Sem grupo" && key.length <= field.input.maxLength) {
+            const use = btn(
+              "Usar nome do grupo",
+              () => {
+                field.input.value = key;
+                field.input.dispatchEvent(new Event("input"));
+                field.input.focus();
+                field.input.select();
+              },
+              "suggestion",
+            );
+            tools.append(use);
+          }
+          tools.append(approve);
+          const groupPhoto = link("Ver no Fotos ↗", "#");
+          tools.append(groupPhoto);
+          tools.append(
+            el(
+              "div",
+              "hint",
+              "Escolha um álbum ou aperte Enter para gravar os pendentes visíveis deste grupo.",
+            ),
+          );
+          sum.refresh = () => {
+            firstPhoto = items
+              .map((r) => photoURL(delivered[r.n]?.item) || photoURL(r.photos))
+              .find(Boolean);
+            groupPhoto.hidden = !firstPhoto;
+            if (firstPhoto) groupPhoto.href = firstPhoto;
+            const undecided = items.filter(pending).length,
+              left = items.filter(waiting).length;
+            info.textContent =
+              onlyPending() && items.length <= 10
+                ? items.map(num).join(", ")
+                : items.length + (items.length === 1 ? " vídeo" : " vídeos");
+
+            counter.textContent = left ? left + " pendente" + (left === 1 ? "" : "s") : "✓ Revisado";
+            counter.className = left ? "hint" : "success";
+            tools.hidden = !undecided && !firstPhoto;
+            approve.disabled = !undecided;
+            approve.textContent = undecided ? "Gravar " + undecided + " sem decisão" : "Gravar pendentes";
+          };
+          det.append(sum);
+          if (grouped && !autoFilter($("filter").value)) det.append(tools);
+          det.append(content);
+          sec.append(det);
+          $("groups").append(sec);
+          sec.prune = (keep) => {
+            for (let i = items.length - 1; i >= 0; i--)
+              if (!keep(items[i])) {
+                content.querySelector('[data-n="' + items[i].n + '"]')?.remove();
+                items.splice(i, 1);
+              }
+            if (!items.length) sec.remove();
+          };
+          const render = () => {
+            if (det.open && !content.childElementCount) for (const r of items) content.append(card(r));
+          };
+          det.ontoggle = () => {
+            groupsOpen.set(view + key, det.open);
+            render();
+          };
+          render();
+        }
+        updateStats();
+        $("collapse").textContent = [...document.querySelectorAll("section>details")].every((e) => e.open)
+          ? "Recolher grupos"
+          : "Expandir grupos";
+      }
+      $("collapse").onclick = () => {
+        const ds = [...document.querySelectorAll("section>details")];
+        const open = !ds.every((d) => d.open);
+        ds.forEach((e) => (e.open = open));
+        $("collapse").textContent = open ? "Recolher grupos" : "Expandir grupos";
+      };
+
+      function switchList(which, reviewed = false) {
+        view = which;
+        const url = new URL(location.href);
+        if (view === "archive" || view === "all") url.searchParams.set("lista", view);
+        else url.searchParams.delete("lista");
+        if (view.startsWith("zip")) url.searchParams.set("parte", view.slice(3));
+        else url.searchParams.delete("parte");
+        url.searchParams.delete("video");
+        if (reviewed) url.searchParams.set("filtro", "reviewed");
+        else url.searchParams.delete("filtro");
+        history.replaceState(null, "", url);
+        $("search").value = "";
+        $("filter").value = reviewed ? "reviewed" : "pending";
+        $("order").value = "group";
+        draw();
+        scrollTo(0, 0);
+      }
+      for (const b of document.querySelectorAll("[data-view]"))
+        b.onclick = () => switchList(b.dataset.view);
+      $("historyScope").onchange = (e) => {
+        const choice = e.target.value;
+        if (!choice) return;
+        e.target.value = "";
+        switchList(choice, true);
+      };
+
+      $("search").oninput = $("order").onchange = draw;
+      $("filter").onchange = () => {
+        const url = new URL(location.href),
+          f = $("filter").value;
+        if (f) {
+          url.searchParams.set("filtro", f);
+          url.searchParams.delete("video");
+        } else url.searchParams.delete("filtro");
+        history.replaceState(null, "", url);
+        draw();
+      };
+      function playerList() {
+        return onlyPending() ? queue.filter((r) => r === active || pending(r)) : queue;
+      }
+      function advanceIfSaved() {
+        if (!active || !pendingAdvance || active !== pendingAdvance.r || dirty.has(active.n)) return;
+        const { action, album } = pendingAdvance;
+        pendingAdvance = null;
+        if (active.values[0] !== action) return;
+        if (action === "guardar" && (!chosen(active) || active.values[1] !== album)) return;
+        const i = queue.indexOf(active);
+        const next = queue.slice(i + 1).find(pending) || queue.slice(0, i).find(pending);
+        if (next) openVideo(next);
+        else $("back").click();
+      }
+      function playerNav() {
+        const videos = playerList(),
+          i = videos.indexOf(active);
+        $("pos").textContent = i + 1 + " de " + videos.length;
+        $("prev").disabled = i <= 0;
+        $("next").disabled = i >= videos.length - 1;
+      }
+      function openVideo(r) {
+        if (!r) return;
+        pendingAdvance = null;
+        active = r;
+        playerNav();
+        $("playerGroup").textContent = groupName(r) + " · " + num(r);
+        $("groups").hidden = $("listPage").hidden = true;
+        $("screen").hidden = false;
+        $("detail").replaceChildren(card(r, true));
+        $("stage").replaceChildren();
+        $("status").replaceChildren();
+        const local = () => {
+          const v = el("video");
+          v.controls = true;
+          v.autoplay = true;
+          v.playsInline = true;
+          v.preload = "metadata";
+          v.src = "/revisar/video/" + r.n;
+
+          $("stage").replaceChildren(v);
+          $("status").textContent = r.preview || "Reprodução local pelo Takeout";
+          v.onerror = () => {
+            $("status").textContent = "O navegador não conseguiu reproduzir este arquivo. ";
+            if (!v.src.includes("?compat=1")) {
+              $("status").append(btn("Tentar prévia com FFmpeg", () => {
+                v.src = "/revisar/video/" + r.n + "?compat=1";
+                $("status").textContent = "Prévia local com FFmpeg";
+                v.play().catch(() => {});
+              }, "link"));
+            }
+          };
+          v.play().catch(() => {});
+        };
+        if (!matched(r) || !["Público", "Não listado"].includes(r.status)) local();
+        else {
+          const frame = el("iframe");
+          frame.title = title(r);
+          frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+          frame.referrerPolicy = "strict-origin-when-cross-origin";
+          frame.src = "https://www.youtube-nocookie.com/embed/" + r.id + "?autoplay=1&playsinline=1&rel=0";
+          $("stage").append(frame);
+          $("status").append(btn("Assistir pelo arquivo do Takeout", local, "link"));
+        }
+        scrollTo(0, 0);
+      }
+      $("back").onclick = () => {
+        if (!active) return;
+        const n = active.n;
+        pendingAdvance = null;
+        active = null;
+        $("stage").replaceChildren();
+        $("detail").replaceChildren();
+        $("groups").hidden = $("listPage").hidden = false;
+        $("screen").hidden = true;
+        draw();
+        scrollTo(0, topY);
+        const t = document.querySelector('article[data-n="' + n + '"]');
+        if (t && (t.getBoundingClientRect().bottom > innerHeight || t.getBoundingClientRect().top < 90))
+          t.scrollIntoView({ block: "center" });
+      };
+      $("prev").onclick = () => {
+        const videos = playerList();
+        openVideo(videos[videos.indexOf(active) - 1]);
+      };
+      $("next").onclick = () => {
+        const videos = playerList();
+        openVideo(videos[videos.indexOf(active) + 1]);
+      };
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          if (
+            !active ||
+            e.defaultPrevented ||
+            e.isComposing ||
+            e.altKey ||
+            e.ctrlKey ||
+            e.metaKey ||
+            e.shiftKey ||
+            e.target.closest("input,textarea,select,[contenteditable=true]")
+          )
+            return;
+          const key = { Escape: "back", ArrowLeft: "prev", ArrowRight: "next" }[e.key];
+          if (!key) return;
+          e.preventDefault();
+          if (!e.repeat) $(key).click();
+        },
+        true,
+      );
+      $("download").onclick = () => {
+        const data = rows
+          .filter((r) => !pending(r))
+          .map((r) => {
+            const v = r.values,
+              d = {
+                parte: r.part,
+                numero: r.part ? r.number || r.n : null,
+                id: r.id,
+                titulo: r.title,
+                decisao: v[0],
+                destino: chosen(r) ? v[1].trim() : "",
+              };
+            if (automatic(r)) d.classificacaoAutomatica = r.auto;
+            if (chosen(r)) {
+              d.album = d.destino;
+              d.renomear = !!v[2];
+              if (v[2]) d.novoTitulo = v[2];
+              if (day(r)) {
+                d.dataGoogleFotos = day(r);
+                d.dataEditada = !!v[4];
+                d.origemData = v[4] ? "Editada" : r.meta.source;
+                if (r.meta.alternateDate && day(r) === r.meta.alternateDate)
+                  d.horaOriginal = r.meta.alternateTime;
+                else if (r.meta.time) d.horaOriginal = r.meta.time;
+              }
+              if (v[3]) d.comentario = v[3];
+              if (v[2] || v[3]) d.descricaoGoogleFotos = [v[2], v[3]].filter(Boolean).join("\n");
+            }
+            return d;
+          });
+
+        const a = el("a");
+        a.href = URL.createObjectURL(
+          new Blob([JSON.stringify({ decisoes: data }, null, 2)], { type: "application/json" }),
+        );
+        a.download = "decisoes-youtube.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      };
+      async function init() {
+        const res = await fetch("/revisar/dados", { cache: "no-store" });
+        if (!res.ok) throw Error();
+        const d = await res.json();
+        names = new Set(d.names || []);
+        delivered = d.delivered || {};
+        rows = d.catalog.map((r) => ({
+          ...r,
+          meta: r.meta || {},
+          rev: 0,
+          values: ["", "", "", "", ""],
+          ...d.rows?.[r.n],
+          auto: d.automaticas?.[r.n],
+        }));
+        $("download").disabled = !rows.length;
+        if (d.scope) {
+          draftKey = "revisao-local-v3:" + d.scope;
+          let missed = 0;
+          try {
+            const byNumber = new Map(rows.map((r) => [r.n, r]));
+            for (const [n, id, rev, values] of JSON.parse(localStorage.getItem(draftKey) || "[]")) {
+              const r = byNumber.get(n);
+              if (
+                !r ||
+                r.id !== id ||
+                !Array.isArray(values) ||
+                values.length !== 5 ||
+                !values.every((v) => typeof v === "string")
+              )
+                continue;
+              if (r.rev === rev) {
+                r.values = values;
+                dirty.set(r.n, { r, commit: true });
+              } else if (JSON.stringify(r.values) !== JSON.stringify(values)) missed++;
+            }
+          } catch {}
+          if (missed)
+            notice("Há " + missed + " alterações locais em conflito. A versão do banco foi mantida.", true);
+        }
+        views.set("all", rows);
+        views.set(
+          "archive",
+          rows.filter((r) => photoURL(r.photos) || photoURL(delivered[r.n]?.item)),
+        );
+        const parts = new Set();
+        for (const r of rows) {
+          if (!r.part) continue;
+          const key = "zip" + r.part;
+          if (!views.has(key)) {
+            views.set(key, []);
+            parts.add(r.part);
+          }
+          views.get(key).push(r);
+        }
+        for (const num of [...parts].sort((a, b) => a - b)) {
+          const key = "zip" + num;
+          const button = btn(scopeName(key), () => switchList(key));
+          button.dataset.view = key;
+          document.querySelector("nav [data-view=archive]").before(button);
+        }
+        const params = new URL(location.href).searchParams,
+          requested = Number(params.get("parte"));
+        if (parts.has(requested)) view = "zip" + requested;
+        else if (params.get("lista") === "archive") view = "archive";
+        const filtro = params.get("filtro");
+        $("filter").value =
+          filtro !== null && [...$("filter").options].some((o) => o.value === filtro) ? filtro : "pending";
+        $("order").value = "group";
+        status(dirty.size ? "Recuperando rascunho…" : "Salvo no banco ✓");
+        draw();
+        flush();
+        const target = Number(params.get("video"));
+        if (requested && target) {
+          const video = queue.find((r) => r.part === requested && (r.number || r.n) === target);
+          if (video) openVideo(video);
+          else notice("Este vídeo está fora da seleção ou indisponível.");
+        }
+      }
+      init().catch(() => {
+        status("Não consegui abrir suas decisões. Recarregue a página e confira o acesso.", true);
+      });
+    </script>
+  </body>
+</html>
