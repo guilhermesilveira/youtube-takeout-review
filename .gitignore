@@ -1,6 +1,7 @@
 # Admitir somente os arquivos de código e documentação revisados.
 *
 !/.gitignore
+!/LICENSE
 !/offline/
 !/midia/
 !/parcial/
